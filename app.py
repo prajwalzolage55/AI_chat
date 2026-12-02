@@ -3,7 +3,8 @@ import uuid
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
-from langchain_core.messages import HumanMessage, AIMessage
+from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
+from langchain_community.tools import DuckDuckGoSearchResults
 from pymongo import MongoClient
 from bson import ObjectId
 from datetime import datetime
@@ -43,9 +44,13 @@ def allowed_file(filename):
 # Prompt Template
 prompt = ChatPromptTemplate.from_messages([
     ("system",
-     "You are an expert AI engineer specialized in Agentic AI and ML."
+     "You are an expert AI engineer specialized in Agentic AI and ML. "
      "You are helpful, creative, clever, and very friendly. "
      "You are created by Prajwal Zolage and your name is Rakhandar.\n"
+     "Today's date is {current_date}.\n"
+     "You have access to a real-time web search tool (`duckduckgo_results_json`). "
+     "Use it whenever the user asks about current events, latest news, recent releases, live data, or anything that may have changed recently. "
+     "When you use search results, summarize accurately and include source links when helpful.\n"
      "IMPORTANT: The user has selected {language} as their preferred language. You MUST write your ENTIRE response natively in {language}."),
     MessagesPlaceholder(variable_name="history"),
     ("user", "{input}")
@@ -72,6 +77,10 @@ llm = ChatGroq(
 
 chain = prompt | llm
 file_chain = file_prompt | llm
+
+# Real-time Web Search Tool
+search_tool = DuckDuckGoSearchResults(num_results=5)
+llm_with_search = llm.bind_tools([search_tool])
 
 
 # ─── Helper Functions ───────────────────────────────────────────────
@@ -102,6 +111,55 @@ def generate_session_title(message):
         title = title[:47] + "..."
     return title
 
+def run_chat_with_search(target_lang, history, message):
+    """Run chat with automatic real-time web search tool calling."""
+    current_date = datetime.utcnow().strftime("%Y-%m-%d")
+    messages = prompt.format_messages(
+        language=target_lang,
+        current_date=current_date,
+        history=history,
+        input=message,
+    )
+
+    try:
+        response = llm_with_search.invoke(messages)
+
+        # Allow up to 2 search rounds if the model requests web results
+        for _ in range(2):
+            if not getattr(response, "tool_calls", None):
+                break
+
+            messages.append(response)
+            for tool_call in response.tool_calls:
+                query = tool_call.get("args", {}).get("query", message)
+                try:
+                    search_output = search_tool.invoke(query)
+                except Exception as search_err:
+                    search_output = f"Search failed: {str(search_err)}"
+
+                messages.append(
+                    ToolMessage(
+                        content=str(search_output),
+                        tool_call_id=tool_call["id"],
+                    )
+                )
+
+            response = llm_with_search.invoke(messages)
+
+        # If the model still wants to call a tool after max rounds, force a final text answer
+        if getattr(response, "tool_calls", None):
+            response = llm.invoke(messages)
+
+        return response.content
+    except Exception:
+        # Safe fallback to normal chat if tool calling fails on the model
+        fallback_response = chain.invoke({
+            "language": target_lang,
+            "current_date": current_date,
+            "history": history,
+            "input": message,
+        })
+        return fallback_response.content
 
 # ─── Routes ─────────────────────────────────────────────────────────
 
@@ -120,7 +178,6 @@ def chat():
     lang_map = {"en-US": "English", "hi-IN": "Hindi", "mr-IN": "Marathi"}
     target_lang = lang_map.get(language, "English")
 
-
     if not message:
         return jsonify({"error": "Message is required"}), 400
 
@@ -136,12 +193,8 @@ def chat():
         })
 
     history = get_history(user_id, session_id)
-    
-    response = chain.invoke({
-        "language": target_lang,
-        "history": history, 
-        "input": message
-    })
+
+    reply_text = run_chat_with_search(target_lang, history, message)
 
     # Store user message
     messages_collection.insert_one({
@@ -157,7 +210,7 @@ def chat():
         "user_id": user_id,
         "session_id": session_id,
         "role": "assistant",
-        "message": response.content,
+        "message": reply_text,
         "timestamp": datetime.utcnow()
     })
 
@@ -168,7 +221,7 @@ def chat():
     )
 
     return jsonify({
-        "response": response.content,
+        "response": reply_text,
         "session_id": session_id
     })
 
@@ -212,7 +265,7 @@ def upload_file():
         sessions_collection.insert_one({
             "session_id": session_id,
             "user_id": user_id,
-            "title": f"📎 {filename}",
+            "title": f"File: {filename}",
             "created_at": datetime.utcnow(),
             "updated_at": datetime.utcnow()
         })
@@ -232,7 +285,7 @@ def upload_file():
     })
 
     # Store user message with file reference
-    user_msg = f"📎 **{filename}**\n\n{message}"
+    user_msg = f"File: **{filename}**\n\n{message}"
     messages_collection.insert_one({
         "user_id": user_id,
         "session_id": session_id,

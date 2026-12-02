@@ -37,10 +37,47 @@
             --text-primary: #ffffff;
             --text-secondary: #a1a1aa;
             --text-tertiary: #71717a;
+            --message-text: #e5e5e5;
+            --code-inline-color: #818cf8;
+            --code-bg: #050505;
+            --code-text: #e5e5e5;
+            --heading-gradient: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
             --radius-sm: 8px;
             --radius-md: 12px;
             --radius-lg: 16px;
             --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --accent-dim: rgba(99, 102, 241, 0.1);
+            --danger: #dc2626;
+            --danger-dim: rgba(220, 38, 38, 0.1);
+            --success: #16a34a;
+            --surface-0: #ffffff;
+            --surface-1: #f8fafc;
+            --surface-2: #f1f5f9;
+            --surface-3: #e2e8f0;
+            --surface-4: #cbd5e1;
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-tertiary: #64748b;
+            --message-text: #1e293b;
+            --code-inline-color: #4f46e5;
+            --code-bg: #0f172a;
+            --code-text: #e2e8f0;
+            --heading-gradient: linear-gradient(135deg, #0f172a 0%, #475569 100%);
+            --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        .icon {
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
         }
 
         * {
@@ -181,13 +218,14 @@
         .sidebar-logo {
             width: 42px;
             height: 42px;
-            background: var(--text-primary);
+            background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
+            color: #ffffff;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
             flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);
         }
 
         .sidebar-brand-text h2 {
@@ -274,9 +312,11 @@
         }
 
         .session-item-icon {
-            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
-            opacity: 0.6;
+            color: var(--text-tertiary);
         }
 
         .session-item-text {
@@ -333,9 +373,12 @@
         }
 
         .session-empty-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.75rem;
             opacity: 0.5;
+            color: var(--text-tertiary);
         }
 
         /* ─── Sidebar Footer ─── */
@@ -527,18 +570,20 @@
         .message-avatar {
             width: clamp(32px, 8vw, 38px);
             height: clamp(32px, 8vw, 38px);
-            background: var(--text-primary);
+            background: var(--accent-dim);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: var(--accent);
             border-radius: var(--radius-sm);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(1rem, 3.5vw, 1.125rem);
             flex-shrink: 0;
         }
 
         .message.user .message-avatar {
             background: var(--surface-3);
             border: 1px solid var(--border-hover);
+            color: var(--text-primary);
         }
 
         .message-bubble {
@@ -551,7 +596,7 @@
             background: var(--surface-1);
             border: 1px solid var(--border);
             border-radius: var(--radius-md);
-            color: #e5e5e5;
+            color: var(--message-text);
             line-height: 1.7;
             font-size: clamp(0.8125rem, 2.5vw, 0.9375rem);
             word-wrap: break-word;
@@ -636,17 +681,17 @@
         .message-content li { margin: 0.375rem 0; }
 
         .message-content code {
-            background: var(--surface-0);
+            background: var(--surface-2);
             padding: 0.2rem 0.4rem;
             border-radius: 4px;
             font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
             font-size: clamp(0.75rem, 2vw, 0.8125rem);
-            color: var(--accent-hover);
+            color: var(--code-inline-color);
             border: 1px solid var(--border);
         }
 
         .message-content pre {
-            background: var(--surface-0);
+            background: var(--code-bg);
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
             padding: clamp(0.75rem, 3vw, 1rem);
@@ -663,7 +708,7 @@
             font-size: clamp(0.6875rem, 2vw, 0.8125rem);
             line-height: 1.6;
             display: block;
-            color: #e5e5e5;
+            color: var(--code-text);
         }
 
         .message-content blockquote {
@@ -760,7 +805,8 @@
         }
 
         .file-chip-icon {
-            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
         }
 
         .file-chip-name {
@@ -775,8 +821,10 @@
             border: none;
             color: var(--text-tertiary);
             cursor: pointer;
-            font-size: 1rem;
-            padding: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px;
             line-height: 1;
             transition: color var(--transition);
         }
@@ -868,7 +916,9 @@
         }
 
         .lang-btn .lang-flag {
-            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .lang-dropdown {
@@ -880,8 +930,8 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
             overflow: hidden;
-            min-width: 160px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            min-width: 175px;
+            box-shadow: var(--shadow-lg);
             z-index: 50;
             animation: fadeIn 0.15s ease;
         }
@@ -917,7 +967,13 @@
         }
 
         .lang-option-flag {
-            font-size: 1.125rem;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            background: var(--surface-3);
+            color: var(--text-secondary);
+            letter-spacing: 0.4px;
         }
 
         .lang-option-name {
@@ -925,7 +981,8 @@
         }
 
         .lang-option-check {
-            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
             opacity: 0;
         }
 
@@ -1003,16 +1060,23 @@
         }
 
         .welcome-icon {
-            font-size: clamp(3rem, 12vw, 4.5rem);
-            margin-bottom: clamp(0.75rem, 3vw, 1.25rem);
-            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.3));
+            width: 68px;
+            height: 68px;
+            margin: 0 auto clamp(0.75rem, 3vw, 1.25rem);
+            background: linear-gradient(135deg, var(--accent) 0%, #4f46e5 100%);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.35);
         }
 
         .welcome-message h2 {
             font-size: clamp(1.375rem, 5vw, 2rem);
             margin-bottom: clamp(0.375rem, 1.5vw, 0.5rem);
             font-weight: 700;
-            background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+            background: var(--heading-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -1199,7 +1263,8 @@
                 padding: 1rem;
             }
             .welcome-icon {
-                font-size: 2.5rem;
+                width: 48px;
+                height: 48px;
                 margin-bottom: 0.5rem;
             }
             .welcome-message h2 {
@@ -1246,7 +1311,7 @@
             color: var(--text-primary);
             font-size: 0.8125rem;
             animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s forwards;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+            box-shadow: var(--shadow-lg);
             max-width: 320px;
         }
 
@@ -1275,7 +1340,12 @@
             <span></span>
         </button>
         <div class="mobile-title">Rakhandar AI</div>
-        <button class="mobile-new-chat-btn" id="mobileNewChatBtn" title="New Chat">+</button>
+        <button class="header-btn" id="mobileThemeToggleBtn" onclick="toggleTheme()" title="Switch to Light Mode" aria-label="Toggle theme">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <button class="mobile-new-chat-btn" id="mobileNewChatBtn" title="New Chat" aria-label="New Chat">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+        </button>
     </div>
 
     <!-- Overlay -->
@@ -1289,20 +1359,25 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="sidebar-brand">
-                    <div class="sidebar-logo">🤖</div>
+                    <div class="sidebar-logo">
+                        <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                    </div>
                     <div class="sidebar-brand-text">
                         <h2>Rakhandar</h2>
                         <span>AI Engineer Assistant</span>
                     </div>
                 </div>
                 <button class="new-chat-btn" id="newChatBtn">
-                    <span>+</span> New Chat
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    New Chat
                 </button>
             </div>
 
             <div class="session-list-container" id="sessionListContainer">
                 <div class="session-empty" id="sessionEmpty">
-                    <div class="session-empty-icon">💬</div>
+                    <div class="session-empty-icon">
+                        <svg class="icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </div>
                     <div>No conversations yet</div>
                 </div>
             </div>
@@ -1314,13 +1389,16 @@
                     <div class="developer-role">AI/ML Engineer</div>
                     <div class="dev-links">
                         <a href="https://github.com/prajwalzolage55" target="_blank" class="dev-link">
-                            💻 GitHub
+                            <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                            GitHub
                         </a>
                         <a href="https://www.linkedin.com/in/prajwal-zolage-82ab10347" target="_blank" class="dev-link">
-                            💼 LinkedIn
+                            <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                            LinkedIn
                         </a>
                         <a href="https://portfolio-r7ct-seven.vercel.app" target="_blank" class="dev-link">
-                            🌐 Portfolio
+                            <svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                            Portfolio
                         </a>
                     </div>
                 </div>
@@ -1339,14 +1417,18 @@
                     </div>
                 </div>
                 <div class="header-actions">
-                    <button class="header-btn" onclick="startNewChat()" title="New Chat">✨</button>
+                    <button class="header-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Switch to Light Mode" aria-label="Toggle theme">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    </button>
                 </div>
             </header>
 
             <!-- Chat Area -->
             <div class="chat-area" id="chatArea">
                 <div class="welcome-message" id="welcomeMessage">
-                    <div class="welcome-icon">🤖</div>
+                    <div class="welcome-icon">
+                        <svg class="icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                    </div>
                     <h2>Welcome to Rakhandar</h2>
                     <p class="welcome-subtitle">Expert AI engineer specialized in Agentic AI, Machine Learning, and intelligent systems</p>
                     <div class="welcome-features">
@@ -1357,16 +1439,20 @@
                     </div>
                     <div class="welcome-suggestions">
                         <div class="suggestion-chip" onclick="sendSuggestion('Explain agentic AI architecture')">
-                            🏗️ Agentic AI Architecture
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                            Agentic AI Architecture
                         </div>
                         <div class="suggestion-chip" onclick="sendSuggestion('Best ML frameworks in 2026')">
-                            🔧 ML Frameworks
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                            ML Frameworks
                         </div>
                         <div class="suggestion-chip" onclick="sendSuggestion('How to build RAG systems')">
-                            📚 RAG Systems
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                            RAG Systems
                         </div>
                         <div class="suggestion-chip" onclick="sendSuggestion('LangChain best practices')">
-                            ⛓️ LangChain Tips
+                            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            LangChain Tips
                         </div>
                     </div>
                 </div>
@@ -1382,37 +1468,53 @@
             <!-- File Preview -->
             <div class="file-preview" id="filePreview">
                 <div class="file-chip">
-                    <span class="file-chip-icon">📎</span>
+                    <span class="file-chip-icon">
+                        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    </span>
                     <span class="file-chip-name" id="fileChipName"></span>
-                    <button class="file-chip-remove" onclick="removeFile()" title="Remove file">✕</button>
+                    <button class="file-chip-remove" onclick="removeFile()" title="Remove file" aria-label="Remove file">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
                 </div>
             </div>
 
             <!-- Input Area -->
             <div class="input-area">
                 <div class="input-tools">
-                    <button class="tool-btn" id="attachBtn" title="Attach file">📎</button>
-                    <button class="tool-btn" id="voiceBtn" title="Voice input">🎤</button>
+                    <button class="tool-btn" id="attachBtn" title="Attach file" aria-label="Attach file">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                    </button>
+                    <button class="tool-btn" id="voiceBtn" title="Voice input" aria-label="Voice input">
+                        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                    </button>
                     <div class="lang-selector" id="langSelector">
                         <button class="lang-btn" id="langBtn" title="Select language">
-                            <span class="lang-flag" id="langFlag">🇺🇸</span>
+                            <span class="lang-flag" id="langFlag">
+                                <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                            </span>
                             <span id="langLabel">EN</span>
                         </button>
                         <div class="lang-dropdown" id="langDropdown">
-                            <button class="lang-option active" data-lang="en-US" data-flag="🇺🇸" data-label="EN" data-tts-lang="en">
-                                <span class="lang-option-flag">🇺🇸</span>
+                            <button class="lang-option active" data-lang="en-US" data-label="EN" data-tts-lang="en">
+                                <span class="lang-option-flag">EN</span>
                                 <span class="lang-option-name">English</span>
-                                <span class="lang-option-check">✓</span>
+                                <span class="lang-option-check">
+                                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                </span>
                             </button>
-                            <button class="lang-option" data-lang="hi-IN" data-flag="🇮🇳" data-label="HI" data-tts-lang="hi">
-                                <span class="lang-option-flag">🇮🇳</span>
+                            <button class="lang-option" data-lang="hi-IN" data-label="HI" data-tts-lang="hi">
+                                <span class="lang-option-flag">HI</span>
                                 <span class="lang-option-name">हिन्दी (Hindi)</span>
-                                <span class="lang-option-check">✓</span>
+                                <span class="lang-option-check">
+                                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                </span>
                             </button>
-                            <button class="lang-option" data-lang="mr-IN" data-flag="🇮🇳" data-label="MR" data-tts-lang="mr">
-                                <span class="lang-option-flag">🏳️</span>
+                            <button class="lang-option" data-lang="mr-IN" data-label="MR" data-tts-lang="mr">
+                                <span class="lang-option-flag">MR</span>
                                 <span class="lang-option-name">मराठी (Marathi)</span>
-                                <span class="lang-option-check">✓</span>
+                                <span class="lang-option-check">
+                                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                                </span>
                             </button>
                         </div>
                     </div>
@@ -1443,6 +1545,27 @@
             }
         });
 
+        // ─── Icons ──────────────────────────────────────────────────────
+        const ICONS = {
+            sun: '<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+            moon: '<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+            bot: '<svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
+            botLarge: '<svg class="icon" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>',
+            user: '<svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+            message: '<svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+            paperclip: '<svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>',
+            trash: '<svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
+            copy: '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
+            check: '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+            volume: '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+            stop: '<svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="5" y="5" rx="2"/></svg>',
+            cpu: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>',
+            wrench: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+            book: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+            link: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+            alert: '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>'
+        };
+
         // ─── State ──────────────────────────────────────────────────────
         const userId = 'user1';
         let currentSessionId = null;
@@ -1462,6 +1585,8 @@
         const overlay = document.getElementById('overlay');
         const newChatBtn = document.getElementById('newChatBtn');
         const mobileNewChatBtn = document.getElementById('mobileNewChatBtn');
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+        const mobileThemeToggleBtn = document.getElementById('mobileThemeToggleBtn');
         const sessionListContainer = document.getElementById('sessionListContainer');
         const sessionEmpty = document.getElementById('sessionEmpty');
         const attachBtn = document.getElementById('attachBtn');
@@ -1474,7 +1599,41 @@
         const welcomeMessage = document.getElementById('welcomeMessage');
         const toastContainer = document.getElementById('toastContainer');
 
+        // ─── Theme ──────────────────────────────────────────────────────
+        function applyTheme(theme) {
+            const isLight = theme === 'light';
+            if (isLight) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            const iconHtml = isLight ? ICONS.moon : ICONS.sun;
+            const titleText = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+
+            if (themeToggleBtn) {
+                themeToggleBtn.innerHTML = iconHtml;
+                themeToggleBtn.title = titleText;
+            }
+            if (mobileThemeToggleBtn) {
+                mobileThemeToggleBtn.innerHTML = iconHtml;
+                mobileThemeToggleBtn.title = titleText;
+            }
+
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) {
+                themeMeta.setAttribute('content', isLight ? '#ffffff' : '#000000');
+            }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            const next = current === 'light' ? 'dark' : 'light';
+            localStorage.setItem('rakhandar-theme', next);
+            applyTheme(next);
+        }
+
         // ─── Initialize ─────────────────────────────────────────────────
+        applyTheme(localStorage.getItem('rakhandar-theme') || 'dark');
         loadSessions();
 
         // ─── Mobile Menu ────────────────────────────────────────────────
@@ -1553,13 +1712,16 @@
                     const time = new Date(s.updated_at);
                     const timeStr = time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
+                    const isFileSession = s.title && (s.title.startsWith('📎 ') || s.title.startsWith('File: '));
+                    const cleanTitle = (s.title || 'Untitled').replace(/^📎\s*/, '');
+
                     item.innerHTML = `
-                        <span class="session-item-icon">💬</span>
+                        <span class="session-item-icon">${isFileSession ? ICONS.paperclip : ICONS.message}</span>
                         <div class="session-item-text">
-                            <div class="session-item-title">${escapeHtml(s.title)}</div>
+                            <div class="session-item-title">${escapeHtml(cleanTitle)}</div>
                             <div class="session-item-time">${timeStr}</div>
                         </div>
-                        <button class="session-item-delete" onclick="event.stopPropagation(); deleteSession('${s.session_id}')" title="Delete">🗑️</button>
+                        <button class="session-item-delete" onclick="event.stopPropagation(); deleteSession('${s.session_id}')" title="Delete" aria-label="Delete conversation">${ICONS.trash}</button>
                     `;
                     sessionListContainer.appendChild(item);
                 });
@@ -1572,7 +1734,7 @@
 
         async function loadSession(sessionId, title) {
             currentSessionId = sessionId;
-            headerTitle.textContent = title || 'Conversation';
+            headerTitle.textContent = (title || 'Conversation').replace(/^📎\s*/, '');
             closeMenu();
 
             // Clear chat area
@@ -1629,7 +1791,7 @@
             w.className = 'welcome-message';
             w.id = 'welcomeMessage';
             w.innerHTML = `
-                <div class="welcome-icon">🤖</div>
+                <div class="welcome-icon">${ICONS.botLarge}</div>
                 <h2>Welcome to Rakhandar</h2>
                 <p class="welcome-subtitle">Expert AI engineer specialized in Agentic AI, Machine Learning, and intelligent systems</p>
                 <div class="welcome-features">
@@ -1639,23 +1801,23 @@
                     <div class="welcome-feature"><div class="welcome-feature-dot"></div> Sessions</div>
                 </div>
                 <div class="welcome-suggestions">
-                    <div class="suggestion-chip" onclick="sendSuggestion('Explain agentic AI architecture')">🏗️ Agentic AI Architecture</div>
-                    <div class="suggestion-chip" onclick="sendSuggestion('Best ML frameworks in 2026')">🔧 ML Frameworks</div>
-                    <div class="suggestion-chip" onclick="sendSuggestion('How to build RAG systems')">📚 RAG Systems</div>
-                    <div class="suggestion-chip" onclick="sendSuggestion('LangChain best practices')">⛓️ LangChain Tips</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('Explain agentic AI architecture')">${ICONS.cpu} Agentic AI Architecture</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('Best ML frameworks in 2026')">${ICONS.wrench} ML Frameworks</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('How to build RAG systems')">${ICONS.book} RAG Systems</div>
+                    <div class="suggestion-chip" onclick="sendSuggestion('LangChain best practices')">${ICONS.link} LangChain Tips</div>
                 </div>
             `;
             chatArea.appendChild(w);
         }
 
         // ─── Chat Messages ──────────────────────────────────────────────
-        function addMessage(content, isUser) {
+        function addMessage(content, isUser, isError = false) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
 
             const avatar = document.createElement('div');
             avatar.className = 'message-avatar';
-            avatar.textContent = isUser ? '👤' : '🤖';
+            avatar.innerHTML = isUser ? ICONS.user : ICONS.bot;
 
             const bubble = document.createElement('div');
             bubble.className = 'message-bubble';
@@ -1663,10 +1825,18 @@
             const contentDiv = document.createElement('div');
             contentDiv.className = 'message-content';
 
-            if (isUser) {
-                contentDiv.innerHTML = marked.parse(content);
+            const cleanedContent = content.replace(/^📎\s*/, '');
+
+            if (isError) {
+                contentDiv.innerHTML = `<span style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--danger);">${ICONS.alert} ${escapeHtml(cleanedContent)}</span>`;
+            } else if (isUser) {
+                if (content.startsWith('📎 ') || content.startsWith('File: ')) {
+                    contentDiv.innerHTML = `<div style="display:inline-flex;align-items:center;gap:0.375rem;margin-bottom:0.25rem;color:var(--accent-hover);">${ICONS.paperclip}</div>` + marked.parse(cleanedContent.replace(/^File:\s*/, ''));
+                } else {
+                    contentDiv.innerHTML = marked.parse(cleanedContent);
+                }
             } else {
-                contentDiv.innerHTML = marked.parse(content);
+                contentDiv.innerHTML = marked.parse(cleanedContent);
                 contentDiv.querySelectorAll('pre code').forEach(block => {
                     hljs.highlightElement(block);
                 });
@@ -1675,23 +1845,23 @@
             bubble.appendChild(contentDiv);
 
             // Add action buttons for AI messages
-            if (!isUser) {
+            if (!isUser && !isError) {
                 const actions = document.createElement('div');
                 actions.className = 'message-actions';
 
                 const copyBtn = document.createElement('button');
                 copyBtn.className = 'msg-action-btn';
-                copyBtn.innerHTML = '📋 Copy';
+                copyBtn.innerHTML = `${ICONS.copy} Copy`;
                 copyBtn.onclick = () => {
                     navigator.clipboard.writeText(content).then(() => {
-                        copyBtn.innerHTML = '✅ Copied';
-                        setTimeout(() => copyBtn.innerHTML = '📋 Copy', 1500);
+                        copyBtn.innerHTML = `${ICONS.check} Copied`;
+                        setTimeout(() => copyBtn.innerHTML = `${ICONS.copy} Copy`, 1500);
                     });
                 };
 
                 const speakBtn = document.createElement('button');
                 speakBtn.className = 'msg-action-btn';
-                speakBtn.innerHTML = '🔊 Listen';
+                speakBtn.innerHTML = `${ICONS.volume} Listen`;
                 speakBtn.onclick = () => speakText(content, speakBtn);
 
                 actions.appendChild(copyBtn);
@@ -1719,7 +1889,7 @@
 
             const avatar = document.createElement('div');
             avatar.className = 'message-avatar';
-            avatar.textContent = '🤖';
+            avatar.innerHTML = ICONS.bot;
 
             const dotsDiv = document.createElement('div');
             dotsDiv.className = 'typing-dots';
@@ -1751,7 +1921,7 @@
 
             const hasFile = selectedFile !== null;
             const displayMsg = hasFile
-                ? `📎 **${selectedFile.name}**\n\n${message || 'Analyze this file'}`
+                ? `File: **${selectedFile.name}**\n\n${message || 'Analyze this file'}`
                 : message;
 
             addMessage(displayMsg, true);
@@ -1809,7 +1979,7 @@
 
             } catch (error) {
                 hideTypingIndicator();
-                addMessage('⚠️ ' + (error.message || 'Something went wrong. Please try again.'), false);
+                addMessage(error.message || 'Something went wrong. Please try again.', false, true);
                 console.error('Error:', error);
             } finally {
                 messageInput.disabled = false;
@@ -1874,7 +2044,6 @@
                 selectedTtsLang = opt.dataset.ttsLang;
 
                 // Update UI
-                langFlag.textContent = opt.dataset.flag;
                 langLabel.textContent = opt.dataset.label;
 
                 // Update active class
@@ -2032,12 +2201,12 @@
                 window.speechSynthesis.cancel();
                 if (currentSpeech === btn) {
                     btn.classList.remove('speaking');
-                    btn.innerHTML = '🔊 Listen';
+                    btn.innerHTML = `${ICONS.volume} Listen`;
                     currentSpeech = null;
                     return;
                 }
                 currentSpeech.classList.remove('speaking');
-                currentSpeech.innerHTML = '🔊 Listen';
+                currentSpeech.innerHTML = `${ICONS.volume} Listen`;
             }
 
             // Clean markdown for speech
@@ -2065,18 +2234,18 @@
             if (voice) utterance.voice = voice;
 
             btn.classList.add('speaking');
-            btn.innerHTML = '⏹️ Stop';
+            btn.innerHTML = `${ICONS.stop} Stop`;
             currentSpeech = btn;
 
             utterance.onend = () => {
                 btn.classList.remove('speaking');
-                btn.innerHTML = '🔊 Listen';
+                btn.innerHTML = `${ICONS.volume} Listen`;
                 currentSpeech = null;
             };
 
             utterance.onerror = () => {
                 btn.classList.remove('speaking');
-                btn.innerHTML = '🔊 Listen';
+                btn.innerHTML = `${ICONS.volume} Listen`;
                 currentSpeech = null;
             };
 
